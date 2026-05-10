@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerAI — Resume Builder & Career Guidance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07080f;--surface:#0d1117;--surface2:#141921;--surface3:#1c2333;
+  --border:#1e2d45;--border2:#263449;--text:#e8edf5;--muted:#6b7a99;
+  --accent:#4f8ef7;--accent2:#38bdf8;--green:#22c55e;--gold:#f59e0b;--purple:#a78bfa;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,142,247,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px)}
+.orb1{width:500px;height:500px;background:rgba(79,142,247,0.06);top:-100px;right:-100px}
+.orb2{width:400px;height:400px;background:rgba(56,189,248,0.05);bottom:-50px;left:-80px}
+
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;background:rgba(7,8,15,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#4f8ef7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff}
+.logo-text{font-size:1rem;font-weight:700;color:var(--text);letter-spacing:-0.3px}
+.logo-text span{color:var(--accent)}
+.nav-pills{display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:10px;border:1px solid var(--border)}
+.pill{padding:6px 14px;border-radius:7px;border:none;font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:500;cursor:pointer;transition:all 0.18s;background:transparent;color:var(--muted)}
+.pill.active{background:var(--surface3);color:var(--text);border:1px solid var(--border2)}
+.pill:hover:not(.active){color:var(--text)}
+.tag{font-size:0.7rem;font-weight:600;letter-spacing:0.04em;padding:4px 10px;border-radius:20px;background:rgba(245,158,11,0.1);color:var(--gold);border:1px solid rgba(245,158,11,0.2)}
+
+.hero{position:relative;z-index:1;padding:5rem 2rem 3rem;text-align:center;max-width:700px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(56,189,248,0.2);padding:5px 14px;border-radius:20px;background:rgba(56,189,248,0.05);margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent2)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.08;letter-spacing:-1.5px;margin-bottom:1.2rem}
+.line2{background:linear-gradient(90deg,#4f8ef7,#38bdf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:480px;margin:0 auto 2.5rem;font-weight:400}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:2rem}
+.hstat{text-align:center}
+.hstat-n{font-size:1.6rem;font-weight:800;letter-spacing:-0.5px;background:linear-gradient(90deg,#4f8ef7,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hstat-l{font-size:0.72rem;color:var(--muted);font-weight:500;margin-top:2px}
+
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 1.5rem 5rem}
+.section{display:none}
+.section.active{display:block;animation:up 0.3s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.fsection{margin-bottom:1.3rem}
+.fsection-header{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+.span2{grid-column:1/-1}
+@media(max-width:580px){.grid2{grid-template-columns:1fr}.span2{grid-column:unset}}
+.fgroup{display:flex;flex-direction:column;gap:5px}
+label{font-size:0.75rem;font-weight:600;color:var(--muted);letter-spacing:0.02em}
+input,select,textarea{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:9px 12px;color:var(--text);font-family:'Outfit',sans-serif;font-size:0.88rem;transition:border-color 0.15s,background 0.15s;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:var(--surface3)}
+input::placeholder,textarea::placeholder{color:var(--border2)}
+select option{background:#141921}
+textarea{resize:vertical;min-height:80px;line-height:1.5}
+
+.skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.stag{padding:5px 12px;border-radius:6px;font-size:0.78rem;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all 0.15s}
+.stag:hover{border-color:var(--border2);color:var(--text)}
+.stag.on{background:rgba(79,142,247,0.12);border-color:rgba(79,142,247,0.4);color:var(--accent)}
+
+.btn-row{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:9px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:0.88rem;font-weight:600;transition:all 0.18s}
+.btn-primary{background:linear-gradient(135deg,#4f8ef7,#38bdf8);color:#fff;box-shadow:0 0 30px rgba(79,142,247,0.2)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 24px rgba(79,142,247,0.35)}
+.btn-primary:disabled{opacity:0.5;transform:none;cursor:not-allowed}
+.btn-ghost{background:var(--surface2);color:var(--muted);border:1px solid var(--border);font-size:0.82rem}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2)}
+.btn-sm{padding:6px 14px;font-size:0.78rem;border-radius:7px}
+
+.loading{display:none;align-items:center;gap:8px;color:var(--accent2);font-size:0.83rem;margin-top:1rem}
+.loading.on{display:flex}
+.dot-spin{display:flex;gap:4px}
+.dot-spin span{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:dot 1.2s ease-in-out infinite}
+.dot-spin span:nth-child(2){animation-delay:.2s}
+.dot-spin span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{transform:scale(0.7);opacity:0.4}40%{transform:scale(1);opacity:1}}
+
+.result{display:none;margin-top:1.4rem;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.result.on{display:block;animation:up 0.35s ease}
+.result-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.result-label{display:flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:600;color:var(--green)}
+.result-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.output{padding:1.2rem;font-family:'Outfit',monospace;font-size:0.83rem;line-height:1.75;color:#c9d4e8;white-space:pre-wrap;max-height:480px;overflow-y:auto;background:var(--surface)}
+.output::-webkit-scrollbar{width:4px}
+.output::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.8rem;flex-wrap:wrap;gap:0.8rem}
+.page-title{font-size:1.3rem;font-weight:700;letter-spacing:-0.3px}
+.page-title span{color:var(--accent)}
+.page-sub{font-size:0.82rem;color:var(--muted);margin-top:3px}
+.sdg-chip{display:inline-flex;align-items:center;gap:5px;font-size:0.7rem;font-weight:600;padding:5px 12px;border-radius:20px;background:rgba(167,139,250,0.08);color:var(--purple);border:1px solid rgba(167,139,250,0.2);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-icon">C</div>
+    <div class="logo-text">Career<span>AI</span></div>
+  </div>
+  <div class="nav-pills">
+    <button class="pill active" onclick="go('resume',this)">Resume Builder</button>
+    <button class="pill" onclick="go('career',this)">Career Guidance</button>
+    <button class="pill" onclick="go('skills',this)">Skill Analyzer</button>
+  </div>
+  <span class="tag">IBM SkillsBuild 2025</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">SDG 8 — Decent Work &amp; Economic Growth</div>
+  <h1><div>Your AI-Powered</div><div class="line2">Career Companion</div></h1>
+  <p class="hero-sub">Build professional resumes, discover career paths, and close skill gaps — powered by AI, built for Bharat.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">5K+</div><div class="hstat-l">Resumes Built</div></div>
+    <div class="hstat"><div class="hstat-n">30%</div><div class="hstat-l">Better Placement</div></div>
+    <div class="hstat"><div class="hstat-n">5+</div><div class="hstat-l">Languages</div></div>
+    <div class="hstat"><div class="hstat-n">2K+</div><div class="hstat-l">Users Helped</div></div>
+  </div>
+</div>
+
+<main>
+<!-- RESUME -->
+<div id="resume" class="section active">
+  <div class="page-head">
+    <div><div class="page-title">Resume <span>Builder</span></div><div class="page-sub">Fill your details — AI crafts a professional, ATS-ready resume</div></div>
+    <span class="sdg-chip">🎯 SDG 8: Decent Work</span>
+  </div>
+  <div class="fsection">
+    <div class="fsection-header">Personal Information</div>
+    <div class="grid2">
+      <div class="fgroup"><label>Full Name</label><input id="rn" placeholder="e.g. Rahul Kumar"></div>
+      <div class="fgroup"><label>Target Job Role</label><input id="rr" placeholder="e.g. Data Analyst, Web Developer"></div>
+      <div class="fgroup"><label>Email Address</label><input id="re" placeholder="your@email.com"></div>
+      <div class="fgroup"><label>Phone Number</label><input id="rp" placeholder="+91 9876543210"></div>
+      <div class="fgroup"><label>City / State</label><input id="rc" placeholder="e.g. Lucknow, UP"></div>
+      <div class="fgroup"><label>LinkedIn / GitHub (optional)</label><input id="rl" placeholder="linkedin.com/in/yourname"></div>
+    </div>
+  </div>
+  <div class="fsection">
+    <div class="fsection-header">Education</div>
+    <div class="grid2">
+      <div class="fgroup"><label>Degree / Course</label><input id="rd" placeholder="e.g. B.Tech CSE, BCA, B.Sc IT"></div>
+      <div class="fgroup"><label>College / University</label><input id="rco" placeholder="e.g. AKTU, Mumbai University"></div>
+      <div class="fgroup"><label>Year of Passing</label><input id="ry" placeholder="e.g. 2024"></div>
+      <div class="fgroup"><label>CGPA / Percentage</label><input id="rg" placeholder="e.g. 7.8 CGPA / 75%"></div>
+    </div>
+  </div>
+  <div class="fsection">
+    <div class="fsection-header">Experience, Skills &amp; Extras</div>
+    <div class="grid2">
+      <div class="fgroup span2"><label>Work Experience / Internships</label><textarea id="rx" placeholder="e.g. Web Dev Intern at XYZ (2 months) — Built React dashboard&#10;Write 'Fresher' if no experience"></textarea></div>
+      <div class="fgroup span2"><label>Technical Skills (comma separated)</label><input id="rs" placeholder="Python, React, MySQL, Machine Learning, Figma, AWS"></div>
+      <div class="fgroup span2"><label>Projects</label><textarea id="rpr" placeholder="Project 1: E-commerce site — MERN Stack&#10;Project 2: Face Attendance System — Python, OpenCV"></textarea></div>
+      <div class="fgroup"><label>Certifications</label><input id="rce" placeholder="IBM AI Fundamentals, AWS Cloud Practitioner"></div>
+      <div class="fgroup"><label>Languages Known</label><input id="rla" placeholder="Hindi, English, Urdu"></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="rbtn" onclick="genResume()">⚡ Generate AI Resume</button>
+    <button class="btn btn-ghost" onclick="clearSec('resume')">Clear Form</button>
+  </div>
+  <div class="loading" id="rload"><div class="dot-spin"><span></span><span></span><span></span></div>AI is crafting your professional resume...</div>
+  <div class="result" id="rres">
+    <div class="result-top"><div class="result-label">Resume ready</div><button class="btn btn-ghost btn-sm" onclick="cp('rout')">Copy</button></div>
+    <div class="output" id="rout"></div>
+  </div>
+</div>
+
+<!-- CAREER -->
+<div id="career" class="section">
+  <div class="page-head">
+    <div><div class="page-title">Career <span>Guidance</span></div><div class="page-sub">Tell us about yourself — get your personalized career roadmap</div></div>
+    <span class="sdg-chip">🌱 SDG 8: Economic Growth</span>
+  </div>
+  <div class="fsection">
+    <div class="fsection-header">Your Profile</div>
+    <div class="grid2">
+      <div class="fgroup"><label>Education Level</label><select id="cedu"><option value="">Select...</option><option>10th Pass</option><option>12th Pass</option><option>ITI / Diploma</option><option>B.Tech / B.E.</option><option>BCA / B.Sc IT</option><option>B.Com / B.A.</option><option>MBA / M.Tech</option><option>Other Graduate</option></select></div>
+      <div class="fgroup"><label>City / State</label><input id="cci" placeholder="e.g. Patna, Bihar"></div>
+      <div class="fgroup"><label>Stream / Field</label><input id="cst" placeholder="e.g. Computer Science, Commerce"></div>
+      <div class="fgroup"><label>Experience</label><select id="cex"><option value="">Select...</option><option>Fresher (0 years)</option><option>0–1 years</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select></div>
+      <div class="fgroup"><label>Career Interest</label><select id="cin"><option value="">Select...</option><option>Software Development</option><option>Data Science / AI</option><option>Cybersecurity</option><option>Cloud Computing</option><option>Digital Marketing</option><option>Finance / Banking</option><option>Design / Creative</option><option>Government Jobs</option><option>Entrepreneurship</option><option>Not sure yet</option></select></div>
+      <div class="fgroup"><label>Work Preference</label><select id="cwp"><option value="">Select...</option><option>Remote</option><option>On-site (local city)</option><option>Willing to relocate</option><option>Freelance / Gig</option></select></div>
+    </div>
+  </div>
+  <div class="fsection">
+    <div class="fsection-header">Your Current Skills — Click to select</div>
+    <div class="skills-wrap" id="spick">
+      <span class="stag" onclick="ts(this)">Python</span><span class="stag" onclick="ts(this)">JavaScript</span><span class="stag" onclick="ts(this)">React / Vue</span><span class="stag" onclick="ts(this)">Data Analysis</span><span class="stag" onclick="ts(this)">Machine Learning</span><span class="stag" onclick="ts(this)">SQL / MySQL</span><span class="stag" onclick="ts(this)">MS Excel</span><span class="stag" onclick="ts(this)">Graphic Design</span><span class="stag" onclick="ts(this)">Digital Marketing</span><span class="stag" onclick="ts(this)">Content Writing</span><span class="stag" onclick="ts(this)">Java</span><span class="stag" onclick="ts(this)">C / C++</span><span class="stag" onclick="ts(this)">Flutter / Android</span><span class="stag" onclick="ts(this)">AWS / Cloud</span><span class="stag" onclick="ts(this)">Networking</span><span class="stag" onclick="ts(this)">Tally / Accounting</span><span class="stag" onclick="ts(this)">Video Editing</span><span class="stag" onclick="ts(this)">Photoshop / Canva</span>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="cbtn" onclick="genCareer()">🚀 Get My Career Roadmap</button>
+  </div>
+  <div class="loading" id="cload"><div class="dot-spin"><span></span><span></span><span></span></div>AI is building your personalized roadmap...</div>
+  <div class="result" id="cres">
+    <div class="result-top"><div class="result-label">Career roadmap ready</div><button class="btn btn-ghost btn-sm" onclick="cp('cout')">Copy</button></div>
+    <div class="output" id="cout"></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="section">
+  <div class="page-head">
+    <div><div class="page-title">Skill Gap <span>Analyzer</span></div><div class="page-sub">Know exactly what to learn next — with a week-by-week plan</div></div>
+    <span class="sdg-chip">📈 SDG 4 + SDG 8</span>
+  </div>
+  <div class="fsection">
+    <div class="fsection-header">Target Role &amp; Current Skills</div>
+    <div class="grid2">
+      <div class="fgroup"><label>Target Job Role</label><input id="sr" placeholder="e.g. Data Scientist, Full Stack Developer"></div>
+      <div class="fgroup"><label>Your Level</label><select id="slv"><option value="">Select...</option><option>Fresher</option><option>Junior (1–2 yrs)</option><option>Mid-level (3–5 yrs)</option><option>Senior (5+ yrs)</option></select></div>
+      <div class="fgroup span2"><label>Skills You Currently Have</label><textarea id="sh" placeholder="e.g. Python basics, HTML, CSS, a bit of JavaScript, MS Excel, basic stats knowledge"></textarea></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="sbtn" onclick="genSkills()">📊 Analyze My Skill Gap</button>
+  </div>
+  <div class="loading" id="sload"><div class="dot-spin"><span></span><span></span><span></span></div>AI is analysing your skill gaps...</div>
+  <div class="result" id="sres">
+    <div class="result-top"><div class="result-label">Skill gap report ready</div><button class="btn btn-ghost btn-sm" onclick="cp('sout')">Copy</button></div>
+    <div class="output" id="sout"></div>
+  </div>
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(tab,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));$(tab).classList.add('active');btn.classList.add('active')}
+function ts(el){el.classList.toggle('on')}
+function getSkills(){return[...document.querySelectorAll('#spick .stag.on')].map(e=>e.textContent).join(', ')||'Not specified'}
+function clearSec(id){document.querySelectorAll(`#${id} input,#${id} textarea,#${id} select`).forEach(e=>e.value='');document.querySelectorAll(`#${id} .stag`).forEach(e=>e.classList.remove('on'));const r=document.querySelector(`#${id} .result`);if(r)r.classList.remove('on')}
+function cp(id){navigator.clipboard.writeText($(id).textContent).then(()=>alert('Copied! ✅'))}
+function setLoad(p,on,label){$(p+'load').classList.toggle('on',on);const b=$(p+'btn');b.disabled=on;b.textContent=on?'⏳ Generating...':label}
+async function callAI(prompt){
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+  const data=await res.json();
+  if(data.error)throw new Error(data.error.message);
+  return data.content.map(b=>b.text||'').join('');
+}
+async function genResume(){
+  const name=$('rn').value.trim(),role=$('rr').value.trim();
+  if(!name||!role){alert('Please enter your Name and Target Job Role!');return}
+  setLoad('r',true,'⚡ Generate AI Resume');
+  try{
+    const out=await callAI(`Create a complete, professional, ATS-optimized resume.
+
+Name: ${name} | Target Role: ${role}
+Email: ${$('re').value||'N/A'} | Phone: ${$('rp').value||'N/A'} | Location: ${$('rc').value||'N/A'}
+LinkedIn/GitHub: ${$('rl').value||'N/A'}
+Degree: ${$('rd').value||'N/A'} | College: ${$('rco').value||'N/A'} | Year: ${$('ry').value||'N/A'} | CGPA: ${$('rg').value||'N/A'}
+Experience: ${$('rx').value||'Fresher'}
+Skills: ${$('rs').value||'N/A'}
+Projects: ${$('rpr').value||'N/A'}
+Certifications: ${$('rce').value||'None'} | Languages: ${$('rla').value||'N/A'}
+
+Write a full professional resume with:
+1. Strong 3-line professional summary tailored to "${role}"
+2. All sections: CONTACT, SUMMARY, EDUCATION, EXPERIENCE, SKILLS, PROJECTS, CERTIFICATIONS
+3. Bullet points using action verbs (Led, Built, Designed, Developed, Achieved...)
+4. ATS-optimized keywords for "${role}"
+Use clean plain-text formatting with clear section headers.`);
+    $('rout').textContent=out;$('rres').classList.add('on');
+  }catch(e){$('rout').textContent='Error: '+e.message;$('rres').classList.add('on')}
+  setLoad('r',false,'⚡ Generate AI Resume');
+}
+async function genCareer(){
+  const edu=$('cedu').value;
+  if(!edu){alert('Please select your education level!');return}
+  setLoad('c',true,'🚀 Get My Career Roadmap');
+  try{
+    const out=await callAI(`You are India's top career counselor for Tier-2/3 city youth.
+
+Profile — Education: ${edu} | Stream: ${$('cst').value||'N/A'} | City: ${$('cci').value||'India'} | Experience: ${$('cex').value||'Fresher'} | Skills: ${getSkills()} | Interest: ${$('cin').value||'Open'} | Work mode: ${$('cwp').value||'Flexible'}
+
+Provide:
+1. TOP 3 CAREER PATHS — % profile match, why it suits them, India salary range
+2. For each: what skills to add, how to start (concrete steps)
+3. 3-MONTH ACTION PLAN — specific weekly tasks
+4. FREE COURSES — exact names on YouTube, Coursera, NPTEL, Internshala
+5. JOB PLATFORM TIPS — Naukri, LinkedIn, Internshala specific strategies
+
+Be specific, practical, motivating for an Indian job seeker.`);
+    $('cout').textContent=out;$('cres').classList.add('on');
+  }catch(e){$('cout').textContent='Error: '+e.message;$('cres').classList.add('on')}
+  setLoad('c',false,'🚀 Get My Career Roadmap');
+}
+async function genSkills(){
+  const role=$('sr').value.trim();
+  if(!role){alert('Please enter a target role!');return}
+  setLoad('s',true,'📊 Analyze My Skill Gap');
+  try{
+    const out=await callAI(`You are a senior technical recruiter and career coach.
+
+Target Role: ${role} | Level: ${$('slv').value||'Fresher'} | Current Skills: ${$('sh').value||'Basic computer knowledge'}
+
+Provide:
+1. SKILLS ASSESSMENT — rate current skills 1–10 for this role
+2. READINESS SCORE — X/10 overall + months to job-ready
+3. MISSING SKILLS (priority order) — why needed, difficulty, time to learn, best FREE resource
+4. 12-WEEK STUDY PLAN — week-by-week with daily hours
+5. 3 PORTFOLIO PROJECT IDEAS — specific and buildable
+6. WHEN TO START APPLYING — milestones checklist
+
+Make it motivating and practical for an Indian learner.`);
+    $('sout').textContent=out;$('sres').classList.add('on');
+  }catch(e){$('sout').textContent='Error: '+e.message;$('sres').classList.add('on')}
+  setLoad('s',false,'📊 Analyze My Skill Gap');
+}
+</script>
+</body>
+</html>
